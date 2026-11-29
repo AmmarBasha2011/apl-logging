@@ -137,7 +137,7 @@ LOGGING_HELP = [
 ]
 
 IMPORT_NAME = "logging"
-IMPORT_CHECK = "logging\."
+IMPORT_CHECK = r"logging\."
 IMPORT_STATEMENT = "import logging"
 
 # مستويات التسجيل كقيم ثابتة (تُستعمل وحدها بلا أقواس)
