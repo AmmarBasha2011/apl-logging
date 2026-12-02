@@ -82,6 +82,15 @@ LOGGING_FUNCS = {
     "تحذيرات_مرة": "logging.captureWarnings",
     "كتالوجات": "logging.Logger.manager.loggerDict",
     "كل_المسجلات": "logging.Logger.manager",
+    "أساسي": "logging.basicConfig",
+    "أنشئ_مسجل": "logging.getLogger",
+    "استثناء_تسجيل": "logging.exception",
+    "تكوين_تسجيل": "logging.basicConfig",
+    "تنظيف": "logging.shutdown",
+    "سجل_إضافي": "logging.LoggerAdapter",
+    "مسجل": "logging.getLogger",
+    "مسجّل": "logging.getLogger",
+    "معالج_شاشة": "logging.StreamHandler",
 }
 
 LOGGING_VERBS = {
@@ -95,6 +104,14 @@ LOGGING_VERBS = {
 }
 
 LOGGING_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(LOGGING_FUNCS.keys(), key=len, reverse=True)) + r")\s*\("
+
+# Properties - no parentheses needed
+LOGGING_PROPS = {
+    "level_حرج": "logging.CRITICAL",
+}
+
+LOGGING_PROP_PATTERN = r"(?<!\w)(" + "|".join(sorted(LOGGING_PROPS.keys(), key=len, reverse=True)) + r")(?!\s*\()(?!\w)"
+
 
 LOGGING_HELP = [
     "# === الإنشاء ===",
@@ -111,7 +128,7 @@ LOGGING_HELP = [
     "مستوى_معلومات()        - INFO",
     "مستوى_تحذير()          - WARNING",
     "مستوى_خطأ()            - ERROR",
-    "level_حرج()            - CRITICAL",
+    "level_حرج            - CRITICAL",
     "# === المعالجات ===",
     "معالج_ملف(ملف)         - معالج ملف",
     "معالج_شاشة()           - معالج شاشة",
