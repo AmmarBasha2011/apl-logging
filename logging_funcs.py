@@ -4,6 +4,8 @@ Full logging wrapper with Arabic keywords
 """
 
 LOGGING_FUNCS = {
+    "صيغة": "fmt",
+    "تاريخ_صيغة": "datefmt",
     # المسجلات
     "مسجل": "logging.getLogger",
     "مسجّل": "logging.getLogger",
