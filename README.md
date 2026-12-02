@@ -76,6 +76,15 @@
 | `مستوى_تحذير` | `logging.WARNING` | ثابت |
 | `مستوى_خطأ` | `logging.ERROR` | ثابت |
 | `مستوى_حرج` | `logging.CRITICAL` | ثابت |
+| `أساسي` | `logging.basicConfig` | دالة |
+| `أنشئ_مسجل` | `logging.getLogger` | دالة |
+| `استثناء_تسجيل` | `logging.exception` | دالة |
+| `تكوين_تسجيل` | `logging.basicConfig` | دالة |
+| `تنظيف` | `logging.shutdown` | دالة |
+| `سجل_إضافي` | `logging.LoggerAdapter` | دالة |
+| `مسجل` | `logging.getLogger` | دالة |
+| `مسجّل` | `logging.getLogger` | دالة |
+| `معالج_شاشة` | `logging.StreamHandler` | دالة |
 
 ## الملفات
 
