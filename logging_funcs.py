@@ -4,93 +4,49 @@ Full logging wrapper with Arabic keywords
 """
 
 LOGGING_FUNCS = {
-    # الإنشاء والتكوين
-    
-    # مستويات السجل
-    "مستوى": "setLevel",
-    "ضع_مستوى": "setLevel",
-    
-    # تنسيق السجل
+    # المسجلات
+    "مسجل": "logging.getLogger",
+    "مسجّل": "logging.getLogger",
+    "أنشئ_مسجل": "logging.getLogger",
+    "جذر_تسجيل": "logging.getLogger",
+    "سجل_جذر": "logging.getLogger",
+    "محول_سجل": "logging.LoggerAdapter",
+    "سجل_إضافي": "logging.LoggerAdapter",
+
+    # التكوين
+    "أساسي": "logging.basicConfig",
+    "تكوين_تسجيل": "logging.basicConfig",
+    "سجل_أساسي": "logging.basicConfig",
+
+    # التسجيل على المسجل الجذر
+    "تسجيل": "logging.log",
+    "تصحيح": "logging.debug",
+    "معلومات": "logging.info",
+    "تحذير": "logging.warning",
+    "خطأ_تسجيل": "logging.error",
+    "حرج": "logging.critical",
+    "استثناء_سجل": "logging.exception",
+    "استثناء_تسجيل": "logging.exception",
+
+    # التنسيق والمعالجات والفلاتر
     "شكل": "logging.Formatter",
-    "ضع_شكل": "handler.setFormatter",
-    "صيغة": "fmt",
-    "تاريخ_صيغة": "datefmt",
-    
-    # المعالجات (Handlers)
     "معالج": "logging.Handler",
     "معالج_ملف": "logging.FileHandler",
-    "أضف_معالج": "logger.addHandler",
-    "أزل_معالج": "logger.removeHandler",
-    
-    # المسجل الجذر
-    "جذر_تسجيل": "logging.root",
-    "سجل_جذر": "logging.root",
-    "سجل_أساسي": "logging",
-    
-    # الدوال المختصرة
-    
-    # التسجيل
-    "تسجيل": "logging.log",
-    "تصحيح": "debug",
-    "معلومات": "info",
-    "تحذير": "warning",
-    "خطأ_تسجيل": "error",
-    "حرج": "critical",
-    "استثناء_سجل": "exception",
-    
-    # الفلاتر (Filters)
-    "أضف_فلتر": "logger.addFilter",
-    "أزل_فلتر": "logger.removeFilter",
-    "اسم_فلتر": "filter.name",
-    
-    # البيانات الوصفية
-    "اسم_المسجل": "logger.name",
-    "أب": "logger.parent",
-    "منتشر": "logger.propagate",
-    "مكّن": "logger.disabled",
-    "فعّل": "logger.enable",
-    "عطّل": "logger.disable",
-    "مستوى_فعّال": "logger.getEffectiveLevel",
-    "مُعَطَّل": "logger.disabled",
-    
-    # البيانات السياقية
-    "محول_سجل": "logging.LoggerAdapter",
-    "بيانات_إضافية": "logger.extra",
-    
-    # إغلاق
-    "أغلق": "logging.shutdown",
-    
-    # مكتبات المعالجات
-    "معالجات": "logging.handlers",
+    "معالج_شاشة": "logging.StreamHandler",
     "دوار": "logging.handlers.RotatingFileHandler",
     "مؤقت_دوار": "logging.handlers.TimedRotatingFileHandler",
     "معالج_tcp": "logging.handlers.SocketHandler",
     "معالج_udp": "logging.handlers.DatagramHandler",
     "معالج_syslog": "logging.handlers.SysLogHandler",
-    "معجل_nt": "logging.handlers.NTEventLogHandler",
+    "معالج_nt": "logging.handlers.NTEventLogHandler",
     "معالج_http": "logging.handlers.HTTPHandler",
-    
-    # الطوابير (Queues)
     "طابور_سجل": "logging.handlers.QueueHandler",
     "مستمع_سجل": "logging.handlers.QueueListener",
-    
-    # القفل
-    "قفل_سجل": "logging._lock",
-    
-    # المتغيرات العامة
-    "تحذير_مرة": "logging._warnings",
-    "تحذيرات_مرة": "logging.captureWarnings",
-    "كتالوجات": "logging.Logger.manager.loggerDict",
-    "كل_المسجلات": "logging.Logger.manager",
-    "أساسي": "logging.basicConfig",
-    "أنشئ_مسجل": "logging.getLogger",
-    "استثناء_تسجيل": "logging.exception",
-    "تكوين_تسجيل": "logging.basicConfig",
+
+    # الإغلاق وأدوات عامة
+    "أغلق": "logging.shutdown",
     "تنظيف": "logging.shutdown",
-    "سجل_إضافي": "logging.LoggerAdapter",
-    "مسجل": "logging.getLogger",
-    "مسجّل": "logging.getLogger",
-    "معالج_شاشة": "logging.StreamHandler",
+    "تحذيرات_مرة": "logging.captureWarnings",
 }
 
 LOGGING_VERBS = {
@@ -105,57 +61,72 @@ LOGGING_VERBS = {
 
 LOGGING_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(LOGGING_FUNCS.keys(), key=len, reverse=True)) + r")\s*\("
 
-# Properties - no parentheses needed
-LOGGING_PROPS = {
-    "level_حرج": "logging.CRITICAL",
+# دوال الكائن بعد نقطة: سجل.ضع_مستوى(...) و سجل.تصحيح(...)
+LOGGING_METHODS = {
+    "مستوى": "setLevel",
+    "ضع_مستوى": "setLevel",
+    "ضع_شكل": "setFormatter",
+    "أضف_معالج": "addHandler",
+    "أزل_معالج": "removeHandler",
+    "أضف_فلتر": "addFilter",
+    "أزل_فلتر": "removeFilter",
+    "مستوى_فعّال": "getEffectiveLevel",
+    "تسجيل": "log",
+    "تصحيح": "debug",
+    "معلومات": "info",
+    "تحذير": "warning",
+    "خطأ_تسجيل": "error",
+    "حرج": "critical",
+    "استثناء_سجل": "exception",
 }
 
-LOGGING_PROP_PATTERN = r"(?<!\w)(" + "|".join(sorted(LOGGING_PROPS.keys(), key=len, reverse=True)) + r")(?!\s*\()(?!\w)"
+LOGGING_METHOD_PATTERN = r"(?<=\.)(" + "|".join(sorted(LOGGING_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
+
+# خصائص بلا أقواس: سجل.اسم_المسجل
+LOGGING_PROPS = {
+    "اسم_المسجل": "name",
+    "أب": "parent",
+    "منتشر": "propagate",
+    "مُعَطَّل": "disabled",
+    "بيانات_إضافية": "extra",
+}
+
+LOGGING_PROP_PATTERN = r"(?<=\.)(" + "|".join(sorted(LOGGING_PROPS.keys(), key=len, reverse=True)) + r")(?![\w\u0600-\u06FF(])"
 
 
 LOGGING_HELP = [
-    "# === الإنشاء ===",
-    "مسجّل(اسم_المسجل)               - إنشاء مسجل",
-    "أنشئ_مسجل(اسم_المسجل)         - إنشاء مسجل",
-    "مسجل(اسم_المسجل)              - مسجل (مختصر)",
-    "جذر_تسجيل()                   - المسجل الجذر",
+    "# === المسجلات ===",
+    "مسجل(اسم)                      - logging.getLogger(اسم)",
+    "جذر_تسجيل()                    - المسجل الجذر",
     "# === التكوين ===",
-    "تكوين_تسجيل()                - تكوين_تسجيل أساسي",
-    "أساسي()                - تكوين_تسجيل أساسي",
-    "ضع_مستوى(مستوى)        - تعيين المستوى",
-    "# === المستويات ===",
-    "مستوى_تصحيح()          - DEBUG",
-    "مستوى_معلومات()        - INFO",
-    "مستوى_تحذير()          - WARNING",
-    "مستوى_خطأ()            - ERROR",
-    "level_حرج            - CRITICAL",
+    "تكوين_تسجيل(level=مستوى_معلومات) - logging.basicConfig",
+    "سجل.ضع_مستوى(مستوى_تصحيح)      - تعيين المستوى",
+    "# === المستويات (بلا أقواس) ===",
+    "مستوى_تصحيح / مستوى_معلومات / مستوى_تحذير / مستوى_خطأ / مستوى_حرج",
     "# === المعالجات ===",
-    "معالج_ملف(ملف)         - معالج ملف",
-    "معالج_شاشة()           - معالج شاشة",
-    "أضف_معالج(معالج)       - إضافة معالج",
-    "أزل_معالج(معالج)       - إزالة معالج",
-    "# === التنسيق ===",
-    "شكل(تنسيق)             - منسق النصوص",
-    "ضع_شكل(شكل)            - تعيين المنسق",
-    "أضف_فلتر(فلتر_تسجيل)         - إضافة فلتر_تسجيل",
+    "معالج_ملف(ملف)                 - معالج ملف",
+    "معالج_شاشة()                   - معالج شاشة",
+    "دوار(ملف, maxBytes=..., backupCount=...) - ملف دوّار",
+    "سجل.أضف_معالج(معالج) / سجل.أزل_معالج(معالج)",
+    "# === التنسيق والفلاتر ===",
+    "شكل(تنسيق)                     - منسق النصوص",
+    "معالج.ضع_شكل(شكل)              - تعيين المنسق",
+    "سجل.أضف_فلتر(فلتر) / سجل.أزل_فلتر(فلتر)",
     "# === التسجيل ===",
-    "تصحيح(رسالة)           - تصحيح",
-    "معلومات(رسالة)        - معلومات",
-    "تحذير(رسالة)           - تحذير",
-    "خطأ_تسجيل(رسالة)             - خطأ_تسجيل",
-    "حرج(رسالة)             - حرج",
-    "استثناء_تسجيل(رسالة)         - استثناء_تسجيل",
+    "تصحيح(رسالة) / معلومات(رسالة) / تحذير(رسالة) / خطأ_تسجيل(رسالة) / حرج(رسالة)  - المسجل الجذر",
+    "سجل.تصحيح(رسالة) / سجل.معلومات(رسالة) / ...  - مسجل محدد",
+    "استثناء_سجل(رسالة)             - خطأ مع التتبع",
+    "# === الخصائص (بلا أقواس) ===",
+    "سجل.اسم_المسجل / سجل.أب / سجل.منتشر",
     "# === البيانات الإضافية ===",
-    "سجل_إضافي(مسجل, بيانات) - محول مسجّل",
-    "محول_سجل(مسجل, بيانات) - محول مسجّل",
+    "محول_سجل(مسجل, بيانات)         - LoggerAdapter",
     "# === الإغلاق ===",
-    "أغلق()                 - إغلاق كل المسجلات",
-    "تنظيف()                - تنظيف المسجلات",
+    "أغلق()                         - إغلاق كل المسجلات",
 ]
 
 IMPORT_NAME = "logging"
 IMPORT_CHECK = r"logging\."
-IMPORT_STATEMENT = "import logging"
+IMPORT_STATEMENT = "import logging, logging.handlers"
 
 # مستويات التسجيل كقيم ثابتة (تُستعمل وحدها بلا أقواس)
 LOGGING_CONSTANTS = {
