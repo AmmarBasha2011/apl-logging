@@ -4,8 +4,6 @@ Full logging wrapper with Arabic keywords
 """
 
 LOGGING_FUNCS = {
-    "صيغة": "fmt",
-    "تاريخ_صيغة": "datefmt",
     # المسجلات
     "مسجل": "logging.getLogger",
     "مسجّل": "logging.getLogger",
@@ -49,6 +47,13 @@ LOGGING_FUNCS = {
     "أغلق": "logging.shutdown",
     "تنظيف": "logging.shutdown",
     "تحذيرات_مرة": "logging.captureWarnings",
+}
+
+# كلمات الوسائط المسمّاة، مش دوال: أساسي(صيغة="%(message)s")
+# بايثون مافيهاش logging.fmt، فنداء صيغة() كان بيوصل لاسم مش موجود.
+LOGGING_KWARGS = {
+    "صيغة": "fmt",
+    "تاريخ_صيغة": "datefmt",
 }
 
 LOGGING_VERBS = {

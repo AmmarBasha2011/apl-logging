@@ -1,6 +1,6 @@
 {
   "name": "logging",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "title": "مكتبة logging للغة APL",
   "description": "كلمات عربية إضافية للغة APL (logging).",
   "entry": "logging_funcs.py",
